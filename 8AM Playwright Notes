@@ -1,0 +1,384 @@
+Module 1 : 
+What is Playwright ?
+Playwright Architecture
+Supported Programming Languages
+Supported Browsers
+Chromium Engine
+Firefox Engine
+WebKit Engine
+Playwright Test Runner
+Node.js Installation - Done
+VS Code Installation - Done
+Playwright Installation
+Project Installation
+First Playwright Script
+Running First Test
+Headed vs Headless Execution
+
+Module 3: Playwright Architecture and Browser Management
+
+1. Browser
+2. Browser Context
+3. Page 
+4. Locator
+5. Browser Life Cycle
+6. Browser Launch
+7. Multiple Browser Contexts
+8. Multiple Pages
+9. Browser Isolation
+10. Context Isolation
+11. Incognito Session
+12. Launch Options
+13. Browser Context Options
+14. Device Emulation
+15. Mobile Browser Emulation
+16. Viewport Configuration
+17. GeoLocation
+18. Permissions
+19. TimeZone Configuration
+20. Browser Channels
+
+What is Playwright ?
+
+Playwright is an Open Source automation testing framework developed by Microsoft.
+
+It is used to automate webapplications across different browsers.
+
+Features:
+
+1. Cross Browser automation
+2. Auto waiting
+3. Parallel Test execution
+4. Multiple browser contexts
+5. API Testing support
+6. Network Interception
+8. Screenshots and Video Capturing
+9. Trace Viewer
+10. Mobile device emulation
+11. Authentication and storage state.
+
+
+Playwright Architecture:
+------------------------
+Architecture means how different components of a system communicate with each other to perform an operation.
+
+1. Automation Test Script
+2. Playwright API
+3. Browser Management (Chrome, Firefox , Webkit)
+
+1. Browser :
+
+A browser is the application used to open the website
+
+2. Browser Context
+A browser context represetns a isolated browser session
+
+Imagine two users accessing the same application
+
+User A logs with Account A
+
+User B logs in with Account B
+
+Their cookies and local storage should be isolated.
+
+We can create separate browser contexts for them.
+
+
+3. Page 
+
+A page represents an individual browser tab.
+
+Tab 1 : Google
+
+Tab 2 : Amazon
+
+Tab 3 : Facebook
+
+Each tab can be represented by a Page Object
+
+
+
+Supported Programming Languages:
+
+1. JavaScript
+2. TypeScript
+3. Python
+4. Java
+5. C#/ .nET
+
+Supported Browsers:
+
+1. Chromium - Chrome and Edge 
+2. Firefox
+3. Webkit
+
+
+
+Browser , Browser Context , Page and Locator:
+---------------------------------------------
+Imagine you are using Google Chrome on your computer..
+
+You open  Chrome , This is your Browser.
+
+Inside Chrome , you Open an Incognito Window or separate browser Session. Think of this separate browser Context
+
+Inside this session , You open Google , Amazon and Youtube in threee different tabs. These are called
+Pages.
+
+Now Inside the Amazon Page , You want to identify the search button . That element is identified using a Locator.
+
+
+So In Playwright has four important building blocks:
+
+1. Browser
+2. Browser Context
+3. Page
+4. Locator
+
+Browser : Browser is the main browser instance launched by Playwright.
+
+import {chromium} from "@playwright/test"
+const browser = await chromium.launch({headless:false});
+
+chromium - Browser Engine
+
+launch() - Starts the browser
+headless : false - Opens the brower visibly
+
+browser - Stores the launched browser instance.
+
+
+Other browser Engines :
+
+import {chromium,firefox, webkit} from '@playwright /test'
+
+
+Browser Context :
+Browser context is an isolated browser session with its own cookies , local storage , and Session Storage.
+
+const context= await browser.newContext();
+
+
+Page : Page represents a single browser tab or window
+
+
+const page= await context.newPage();
+
+What is a Locator in Playwright ?
+
+A Locators is a mechanism used to identify and interact with HTML elements on a web page.
+
+For example:
+
+Username Textbox
+Password TextBox
+Login Button
+Search Box
+DropDowns
+Checkboxes
+Radio Buttons
+Links
+Images.
+
+
+Imagine that we open an Amazn website, We want to search for a laptop. How can Playwright 
+Identify the searchbox ?
+
+How does Playwright know which button to click ?
+
+For this purpose , we use Locators
+
+A Locator helps Playwright identify a particular element and perform actions such as click , check
+select and verify.
+
+Basic Syntax:
+
+page.locator('selector');
+
+Example:
+
+await page.locator('#username').fill('admin')
+await page.locator('#password').fill('admin123')
+await page.locator('#login').click();
+
+Important : Locators are used to identify elements . Actions are performed on those identified elements
+
+What is DOM ?
+
+DOM Stands for Document Object Model
+
+The browser converts HTML Document into a tree -like structure is called DOM.
+
+Important HTML Attributes:
+
+Attribute    Purpose                    Example
+
+id           unique Element            id="username"
+
+class        Group of Elements         class= 'login-btn'
+
+name         Element name              name="email"
+
+type         Element Type              type="text"
+
+
+value        Element Value              value = "admin"
+
+
+
+placeholder   Input hint              placeholder ="Enter name"
+
+href         Link Destination         href="/login"
+
+
+title        Element title / tooltip    title = "Submit"
+
+
+data-testid       Testing Identifier       data-testId="login"
+
+
+
+<button type="button" id="test-click-button" data-testid="test-click-button" data-test="click-button" class="inline-flex items-center justify-center gap-2 rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground transition-colors hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50">Click Me</button>
+
+
+
+<button> - Tag Name
+type="button"
+id="test-click-button"
+data-testid="test-click-button" 
+data-test="click-button"
+class="inline-flex items-center justify-center gap-2 rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground transition-colors hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50
+
+<button type="button" id="test-double-click-button" data-testid="test-double-click-button" class="inline-flex items-center justify-center gap-2 rounded-lg border border-border bg-background px-4 py-2 text-sm font-semibold text-foreground transition-colors hover:bg-secondary disabled:cursor-not-allowed disabled:opacity-50">Double Click Me</button> - Element / Web Element\
+
+
+Attribute = "Value"
+
+Built In Locators in Playwright:
+
+Playwright Provides several built in Locators:
+
+1. getByRole()
+
+Identifies elements based on their accessible role
+
+Element    Role
+
+Button       button
+
+TextBox       textbox
+
+Link        link
+
+Checkbox    checkbox
+
+RadioButton    radio
+
+Heading      heading
+
+Image       img
+
+List       list
+
+List Item   listitem
+
+Combobox     combobox
+
+
+Playwright:
+
+await page.getByRole('Role',{name:"Name of the Element / Value"})
+
+<button type="button" id="test-click-button" data-testid="test-click-button" data-test="click-button" class="inline-flex items-center justify-center gap-2 rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground transition-colors hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50">Click Me</button>
+
+await page.getByRole('button',{name:"Click Me"}).click();
+
+
+<button type="button" id="test-dynamic-button" data-testid="test-dynamic-button" data-state="idle" class="inline-flex items-center justify-center gap-2 rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground transition-colors hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50">Start Process</button>
+
+
+await page.getByRole('button',{name:"Start Process"}).click();
+
+
+
+await page.getByRole('button',{name:"Click Me"}).click();
+
+Using Exact Matching:
+
+await page.getByRole('button',{name:"Click Me",exact:true}).click();
+
+
+getByText():
+
+Identifies elements using visible text
+
+<h3 class="font-display text-sm font-semibold tracking-wide text-foreground uppercase">Normal Button</h3>
+
+await page.getByText("Normal Button").click()
+await page.getByText("Normal Button").isVisible();
+await page.getByText("Normal Button",{exact:true}).isVisible();
+
+// Normal
+// Normal Button Text
+
+// Normal Button
+
+// Normal Text Button 30 seconds -
+
+getByLabel():
+
+Identifies form elements through their asscoiated labels.
+
+<div class="grid gap-1.5">
+
+<label for="test-reg-first-name" class="text-xs font-semibold text-muted-foreground">First Name *</label>
+
+<input id="test-reg-first-name" data-testid="test-reg-first-name" class="w-full rounded-lg border border-input bg-background px-3 py-2 text-sm text-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-60" name="firstName" value="">
+
+</div>
+
+
+await page.getByLabel('First Name *').fill("first@gmail.com");
+
+When an input field has a properly asscoaited label , we can use getByLabel instead of writing a CSS selector or XPath.
+
+
+getByPlaceholder():
+Identifies input fields their placeholder attribute
+
+
+<input id="test-input-text" data-testid="test-input-text" placeholder="Enter your full name" class="w-full rounded-lg border border-input bg-background px-3 py-2 text-sm text-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-60" name="textInput" value="">
+
+await page.getByPlaceholder("Enter your full name").fill("Suresh A")
+
+
+getByAltText():
+
+Used to identify images using their alt attribute
+
+<img src="/favicon.ico" alt="Locator alt text" width="24" height="24">
+
+await page.getByAltText("Locator alt text").isVisible()
+
+await page.getByAltText("Locator alt text").click()
+
+
+getByTitle():
+
+Identifies elements using the title attribute
+
+<button type="button" data-testid="test-tooltip-settings" title="Settings tooltip content" aria-describedby="tooltip-settings" class="inline-flex items-center justify-center gap-2 rounded-lg border border-border bg-background px-4 py-2 text-sm font-semibold text-foreground transition-colors hover:bg-secondary disabled:cursor-not-allowed disabled:opacity-50">Settings</button>
+
+
+await page.getByTitle("Settings tooltip content").click();
+
+
+
+
+getByTestId():
+
+Identifies elements using test specific attribute
+
+<button type="button" data-testid="test-tooltip-settings" title="Settings tooltip content" aria-describedby="tooltip-settings" class="inline-flex items-center justify-center gap-2 rounded-lg border border-border bg-background px-4 py-2 text-sm font-semibold text-foreground transition-colors hover:bg-secondary disabled:cursor-not-allowed disabled:opacity-50">Settings</button>
+
+await page.getByTestId("test-tooltip-settings").click()
