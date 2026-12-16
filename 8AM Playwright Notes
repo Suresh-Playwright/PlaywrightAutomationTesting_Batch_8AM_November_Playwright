@@ -382,3 +382,10 @@ Identifies elements using test specific attribute
 <button type="button" data-testid="test-tooltip-settings" title="Settings tooltip content" aria-describedby="tooltip-settings" class="inline-flex items-center justify-center gap-2 rounded-lg border border-border bg-background px-4 py-2 text-sm font-semibold text-foreground transition-colors hover:bg-secondary disabled:cursor-not-allowed disabled:opacity-50">Settings</button>
 
 await page.getByTestId("test-tooltip-settings").click()
+
+
+CSS Selectors:
+
+CSS Selector is a pattern used to identify HTML elements based on their attributes , IDs, classes a
+and relationships
+
