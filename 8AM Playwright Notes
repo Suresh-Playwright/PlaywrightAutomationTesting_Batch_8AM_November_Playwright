@@ -389,3 +389,116 @@ CSS Selectors:
 CSS Selector is a pattern used to identify HTML elements based on their attributes , IDs, classes a
 and relationships
 
+
+
+
+
+
+
+
+
+1. Drop Downs
+2. Links
+3. Mouse Actions
+4. Alerts and Dialogs
+5. Tootips
+6. Windows and Tabs
+7. Frames and IFrames
+8. File Upload and File Download
+9. Drag and Drop
+10.  Sliders
+11. Shadow DOM
+12. Paginations
+13.Toasts, Progress & Loading States
+
+
+
+
+Drop Downs :
+
+1. Select Dropdown:
+
+In Playwright we have a special method called selectOption() for select tag.
+import {test,expect} from '@playwright/test'
+test("Handling Native / Select DropDowns",async({page})=>{
+
+    await page.goto("https://techwithsuresh.lovable.app/test#dropdowns");
+
+    const courseDropDown= page.locator("#test-course-dropdown");
+
+    await courseDropDown.selectOption('API Testing');
+
+    await expect(courseDropDown).toHaveValue('API Testing')
+
+    await page.waitForTimeout(3000);
+
+
+
+
+
+
+})
+
+
+
+
+
+With Index:
+
+import {test,expect} from '@playwright/test'
+test("Handling Native / Select DropDowns",async({page})=>{
+
+    await page.goto("https://techwithsuresh.lovable.app/test#dropdowns");
+
+    const courseDropDown= page.locator("#test-course-dropdown");
+
+    await courseDropDown.selectOption({index:3});
+
+    // await expect(courseDropDown).toHaveValue('API Testing')
+
+    await page.waitForTimeout(3000);
+
+
+
+
+
+
+})
+
+
+
+MultiSelect DropDown:
+
+
+Mouse Actions:
+Mouse actions are operations performed using the mouse to interact with web elements.
+
+Type of mouse actions:
+
+1. Click  ------------- click()
+2. Double Click   ------------------ dblclick()
+3. Right Click  -----> click({button:'right'})
+4. Mouse Hover
+5. Mouse Move
+6. Mouse Scroll
+7. Mouse Down
+8. Mouse Up
+
+
+import {test,expect} from '@playwright/test'
+
+test('Handle Alert',async({page})=>{
+
+    page.on('dialog',async dialog=>{
+
+        console.log(dialog.message())
+        await dialog.accept();
+    })
+
+    await page.goto("https://techwithsuresh.lovable.app/test#alerts");
+    await page.locator("#test-alert-button").click();
+    await page.waitForTimeout(3000)
+    //await expect(page.getByTestId('test-dialog-result')).toHaveText('Alert closed');
+
+
+})
