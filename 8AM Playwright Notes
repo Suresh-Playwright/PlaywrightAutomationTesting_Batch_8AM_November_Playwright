@@ -502,3 +502,27 @@ test('Handle Alert',async({page})=>{
 
 
 })
+
+Frames and Iframes:
+-------------------
+
+A frame is an HTML Document embedded inside another HTML document.
+
+It allows a webpage to display another webpage or document within its own content.
+
+Iframe stands for Inline frame.
+
+Parent Page = Main HTML Page
+Child Page = Embedded Page
+iframe= Elemenet displaying the child Page.
+
+frameLocator()
+
+
+
+Windows Handling:
+
+Scenari 1 : Handle New Tab Using waitForEvent()
+
+
+
