@@ -525,4 +525,102 @@ Windows Handling:
 Scenari 1 : Handle New Tab Using waitForEvent()
 
 
+Actions :
+Actions are operations performed on web elements to interact with an application.
+
+For example:
+
+1. Clicking buttons
+2. Enter Text.
+3. Selecting Dropdown options
+4. Checking checkboxes
+5. Uploading files
+6. Dragging and Dropping elements
+7. Handling Keyboard and Mouse Operations.
+
+
+
+
+
+Basic Actions:
+
+1. click()
+2. dblclick()
+3. fill()
+4. clear()
+5. press()
+6. type()
+7. inputValue()
+
+
+Mouse Actions:
+
+1. hover()
+2. dragTo()
+3. mouse.move()
+4. mouse.click()
+5. mouse.down()
+6. mouse.up()
+7. mouse.wheel()
+
+Keyboard Actions:
+
+1. press()
+2. keyboard.press()
+3. keyboard.insertText()
+4. keyboard.down()
+5. keyboard().up()
+
+DropDown Actions
+
+1. selectOption()
+2. select Options by label , value and index
+
+
+Check and Radio 
+
+1. check()
+2. uncheck()
+3. setChecked()
+4. isChecked()
+
+Focus Actions :
+
+1. focus()
+2. blur()
+
+File Handling:
+
+1. setInputFiles()
+2. clear Upload Files
+3. DownLoad Files
+
+Assertions:
+
+1. toBeVisible()
+2. toBeEnabled()
+3. toBeChecked()
+4. toHaveValue()
+
+Alerts and Dialogs
+
+ToolTips
+
+Frames and Iframes
+
+Windows and Tabs
+
+Tables
+
+Calendars
+
+Paginations
+
+Sliders
+
+Shadow DOM
+
+
+
+
 
